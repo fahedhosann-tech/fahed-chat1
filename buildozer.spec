@@ -1,4 +1,3 @@
-
 [app]
 
 # (str) Title of your application
@@ -21,7 +20,7 @@ version = 0.1
 
 # (list) Application requirements
 # comma separated e.g. requirements = sqlite3,kivy
-requirements = python3,kivy,requests,urllib3,certifi,charset-normalizer,idna,arabic-reshaper,python-bidi
+requirements = python3,kivy,requests,arabic-reshaper,python-bidi==0.4.2
 
 # (str) Supported orientations (landscape, sensorLandscape, portrait or all)
 orientation = portrait
@@ -54,9 +53,6 @@ android.archs = arm64-v8a, armeabi-v7a
 # (bool) enables Android auto backup feature (Android API >=23)
 android.allow_backup = True
 
-# (str) XML file for custom layout
-# android.manifest.xml_path =
-
 # (str) python-for-android branch to use, defaults to master
 p4a.branch = master
 
@@ -67,7 +63,7 @@ android.accept_sdk_license = True
 [buildozer]
 
 # (int) Log level (0 = error only, 1 = info, 2 = debug (with command output))
-log_level = 2
+log_level = 1
 
 # (int) Display warning if buildozer is run as root (0 = no, 1 = yes)
 warn_on_root = 1
