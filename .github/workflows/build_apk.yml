@@ -28,6 +28,19 @@ jobs:
           pip install --upgrade pip wheel setuptools
           pip install cython==0.29.36 buildozer
 
+      - name: Pre-install Android SDK 33 and Build-Tools 33.0.2
+        run: |
+          mkdir -p ~/.buildozer/android/platform/android-sdk
+          yes | buildozer android accept_sdk_license || true
+          buildozer -v android debug &
+          PID=$!
+          sleep 45
+          kill $PID 2>/dev/null || true
+          SDKMANAGER=$(find ~/.buildozer -name "sdkmanager" -type f 2>/dev/null | head -n 1)
+          if [ -n "$SDKMANAGER" ]; then
+            yes | "$SDKMANAGER" --sdk_root="$HOME/.buildozer/android/platform/android-sdk" "platforms;android-33" "build-tools;33.0.2" || true
+          fi
+
       - name: Build APK with Buildozer
         run: |
           buildozer -v android debug
